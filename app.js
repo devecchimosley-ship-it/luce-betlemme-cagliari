@@ -90,6 +90,27 @@
   let adminPin = "";
   let adminVouchers = [];
   let isStaticMode = false;
+  const hasSupabase = Boolean(
+    config.supabase && config.supabase.url && config.supabase.anonKey
+  );
+
+  async function supabaseRpc(fnName, params = {}) {
+    const baseUrl = config.supabase.url.replace(/\/+$/, "");
+    const res = await fetch(`${baseUrl}/rest/v1/rpc/${fnName}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: config.supabase.anonKey,
+        Authorization: `Bearer ${config.supabase.anonKey}`
+      },
+      body: JSON.stringify(params)
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.message || data.error || "Errore Supabase");
+    }
+    return data;
+  }
   const STATIC_VOUCHERS_KEY = "luce_betlemme_static_vouchers";
   const STATIC_STOCK_KEY = "luce_betlemme_static_stock";
 
@@ -230,6 +251,16 @@
   }
 
   async function fetchLiveStatus() {
+    if (hasSupabase) {
+      try {
+        liveStats = await supabaseRpc("get_public_stats");
+        isStaticMode = false;
+        updateStockUI();
+        return;
+      } catch (err) {
+        console.warn("Errore lettura Supabase:", err);
+      }
+    }
     try {
       const res = await fetch("/api/status");
       if (!res.ok) throw new Error("API non disponibile");
@@ -460,7 +491,25 @@
     els.claimSubmitBtn.textContent = "Salvataggio nel database...";
 
     try {
-      if (isStaticMode) {
+      if (hasSupabase) {
+        const payload = await supabaseRpc("claim_voucher", {
+          p_name: studentName,
+          p_class: studentClass,
+          p_score: score
+        });
+        liveStats = payload.stats;
+        updateStockUI();
+        localStorage.setItem(LOCAL_VOUCHER_KEY, JSON.stringify(payload.voucher));
+        els.claimForm.classList.add("hidden");
+        els.resultTitle.textContent = "Ecco il tuo Codice Univoco!";
+        els.resultSummary.textContent =
+          `Codice salvato nel database centrale! Mostralo ai ragazzi della ${config.organizersGroup} per ritirare il tuo premio.`;
+        renderVoucher(payload.voucher);
+        if (adminPin) loadAdminVouchers();
+        return;
+      }
+
+    if (isStaticMode) {
         const stats = getStaticStats();
         if (stats.remainingStock <= 0) {
           liveStats = stats;
@@ -573,6 +622,31 @@
 
   async function loadAdminVouchers() {
     if (!adminPin) return;
+    if (hasSupabase) {
+      try {
+        const data = await supabaseRpc("admin_list_vouchers", { p_pin: adminPin });
+        liveStats = data.stats;
+        adminVouchers = data.vouchers || [];
+        updateStockUI();
+        renderAdminDashboard();
+      } catch (err) {
+        console.warn("Errore caricamento Supabase admin:", err);
+      }
+      return;
+    }
+    if (hasSupabase) {
+      try {
+        await supabaseRpc("admin_set_stock", {
+          p_pin: adminPin,
+          p_total_stock: newStock
+        });
+        await loadAdminVouchers();
+      } catch (err) {
+        console.warn("Errore scorte Supabase:", err);
+      }
+      return;
+    }
+
     if (isStaticMode) {
       liveStats = getStaticStats();
       adminVouchers = getStaticVouchers();
@@ -681,7 +755,21 @@
     els.adminLoginError.classList.add("hidden");
 
     try {
-      if (isStaticMode) {
+      if (hasSupabase) {
+        const ok = await supabaseRpc("admin_verify_pin", { p_pin: pin });
+        if (!ok) {
+          els.adminLoginError.textContent = "PIN errato. Riprova.";
+          els.adminLoginError.classList.remove("hidden");
+          return;
+        }
+        adminPin = pin;
+        els.adminLoginForm.classList.add("hidden");
+        els.adminDashboard.classList.remove("hidden");
+        await loadAdminVouchers();
+        return;
+      }
+
+    if (isStaticMode) {
         const pinHash = await sha256Hex(pin);
         if (pinHash !== STATIC_PIN_SHA256) {
           els.adminLoginError.textContent = "PIN errato. Riprova.";
@@ -723,7 +811,21 @@
       const code = toggleBtn.dataset.code;
       const delivered = toggleBtn.dataset.next === "true";
 
-      if (isStaticMode) {
+      if (hasSupabase) {
+        try {
+          await supabaseRpc("admin_toggle_deliver", {
+            p_pin: adminPin,
+            p_code: code,
+            p_delivered: delivered
+          });
+          await loadAdminVouchers();
+        } catch (err) {
+          console.warn("Errore consegna Supabase:", err);
+        }
+        return;
+      }
+
+    if (isStaticMode) {
         const list = getStaticVouchers().map((v) =>
           v.code === code ? { ...v, delivered } : v
         );
@@ -758,7 +860,20 @@
         return;
       }
 
-      if (isStaticMode) {
+      if (hasSupabase) {
+        try {
+          await supabaseRpc("admin_delete_voucher", {
+            p_pin: adminPin,
+            p_code: code
+          });
+          await loadAdminVouchers();
+        } catch (err) {
+          console.warn("Errore rimozione Supabase:", err);
+        }
+        return;
+      }
+
+    if (isStaticMode) {
         const list = getStaticVouchers().filter((v) => v.code !== code);
         saveStaticVouchers(list);
         await loadAdminVouchers();
@@ -792,6 +907,19 @@
     const newStock = parseInt(els.adminStockInput.value, 10);
     if (Number.isNaN(newStock) || newStock < 0) return;
 
+    if (hasSupabase) {
+      try {
+        await supabaseRpc("admin_set_stock", {
+          p_pin: adminPin,
+          p_total_stock: newStock
+        });
+        await loadAdminVouchers();
+      } catch (err) {
+        console.warn("Errore scorte Supabase:", err);
+      }
+      return;
+    }
+
     if (isStaticMode) {
       localStorage.setItem(STATIC_STOCK_KEY, String(newStock));
       await loadAdminVouchers();
@@ -817,8 +945,8 @@
 
   els.adminExportBtn.addEventListener("click", async () => {
     if (!adminPin) return;
-    if (isStaticMode) {
-      const rows = getStaticVouchers();
+    if (isStaticMode || hasSupabase) {
+      const rows = hasSupabase ? adminVouchers : getStaticVouchers();
       const lines = ["Codice;Studente;Classe;Punteggio;Stato;Creato il"];
       rows.forEach((r) => {
         lines.push(

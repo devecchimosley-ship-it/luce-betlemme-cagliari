@@ -41,5 +41,12 @@ window.SITE_CONFIG = {
   // Contatti ufficiali I.I.S. Asproni - Fermi (Iglesias)
   contact: {
     referent: "5ª A Informatici · I.I.S. Asproni-Fermi (Iglesias)"
+  },
+
+  // Database centrale cloud Supabase (sempre attivo anche a PC spento)
+  // Inserisci qui Project URL e anon public key dal tuo progetto Supabase
+  supabase: {
+    url: "",
+    anonKey: ""
   }
 };
