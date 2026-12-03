@@ -14,7 +14,7 @@ Applicazione web con **database SQLite** (`luce_betlemme.db`) per invitare gli s
 ## Area Database per la 5ª A Informatici
 
 Scorri fino alla sezione **"Database Codici & Premi Consegnati"** (o clicca su **Registro 5ª A Informatici** nel menu o nel footer):
-- **PIN predefinito**: `5AI2026` (modificabile in `server.py` nella variabile `ADMIN_PIN`).
+- L'accesso è protetto da PIN riservato alla classe (configurabile tramite la variabile d'ambiente `LUCE_ADMIN_PIN` in `server.py`).
 - Puoi cercare i codici mostrati dagli studenti, cliccare **"Segna Consegnato"**, aggiornare le scorte totali ed **esportare tutto in CSV**.
 
 ## Personalizzazione testi

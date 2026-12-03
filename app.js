@@ -665,6 +665,16 @@
       .join("");
   }
 
+  const STATIC_PIN_SHA256 = "2602c1ae1e0897c69697c44709da63676bfa8a959a61260764bdea7bb67a56d4";
+
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
   els.adminLoginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const pin = els.adminPinInput.value.trim();
@@ -672,7 +682,8 @@
 
     try {
       if (isStaticMode) {
-        if (pin !== "5AI2026") {
+        const pinHash = await sha256Hex(pin);
+        if (pinHash !== STATIC_PIN_SHA256) {
           els.adminLoginError.textContent = "PIN errato. Riprova.";
           els.adminLoginError.classList.remove("hidden");
           return;
