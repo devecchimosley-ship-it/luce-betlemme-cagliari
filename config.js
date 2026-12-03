@@ -44,9 +44,8 @@ window.SITE_CONFIG = {
   },
 
   // Database centrale cloud Supabase (sempre attivo anche a PC spento)
-  // Inserisci qui Project URL e anon public key dal tuo progetto Supabase
   supabase: {
-    url: "",
-    anonKey: ""
+    url: "https://tfwyyiriahdrhzorfwqg.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmd3l5aXJpYWhkcmh6b3Jmd3FnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjc2NjMsImV4cCI6MjExMTkwMzY2M30.g38EOFm-RcqVNbIKw8gliHmsJHW869bHS35jGQpdBcg"
   }
 };
