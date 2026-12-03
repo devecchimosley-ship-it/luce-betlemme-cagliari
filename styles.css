@@ -61,6 +61,11 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+div[id="evento"] {
+  scroll-margin-top: 82px;
+}
+
 body {
   margin: 0;
   background-color: var(--bg-ivory);
@@ -101,7 +106,9 @@ a {
   left: 0;
   width: 100%;
   z-index: 80;
-  padding: 1.35rem 5%;
+  padding: 1.15rem 5% 1.35rem;
+  background: linear-gradient(180deg, rgba(10, 12, 16, 0.92) 0%, rgba(10, 12, 16, 0.58) 72%, rgba(10, 12, 16, 0) 100%);
+  backdrop-filter: blur(6px);
   pointer-events: none;
 }
 
