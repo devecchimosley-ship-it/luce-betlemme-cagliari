@@ -63,7 +63,7 @@ html {
 
 section[id],
 div[id="evento"] {
-  scroll-margin-top: 82px;
+  scroll-margin-top: 104px;
 }
 
 body {
@@ -223,8 +223,8 @@ a {
 .fullscreen-menu {
   position: fixed;
   inset: 0;
-  z-index: 120;
-  background-color: var(--bg-dark);
+  z-index: 160;
+  background-color: #07090c;
   color: var(--text-ivory);
   display: flex;
   flex-direction: column;
@@ -581,6 +581,7 @@ a {
 .hero-stock-strip strong {
   font-size: 0.92rem;
   color: var(--accent-bordeaux);
+  white-space: nowrap;
 }
 
 /* Bottoni e Link editoriali a spigolo vivo */
@@ -1511,6 +1512,7 @@ a {
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .status-badge {
@@ -1598,6 +1600,13 @@ a {
 }
 
 @media (max-width: 580px) {
+  .site-header {
+    padding: 0.85rem 5%;
+    background: rgba(10, 12, 16, 0.94);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .brand-sub,
   .header-quiz-pill {
     display: none;
   }
