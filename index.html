@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Luce di Betlemme a Cagliari — I.I.S. Asproni-Fermi (Iglesias) · 5ª A Informatici</title>
+  <meta
+    name="description"
+    content="Iniziativa dell'I.I.S. Asproni-Fermi di Iglesias: scopri cos'è la Luce della Pace di Betlemme, vieni a prenderla a Cagliari e rispondi al quiz per ricevere il tuo codice univoco da mostrare alla 5ª A Informatici."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fascio di luce dinamico che illumina la pagina mentre scorri -->
+  <div id="scroll-light-beam" class="scroll-light-beam" aria-hidden="true"></div>
+
+  <!-- Header minimale fisso stile THØ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Torna all'inizio">
+        <span class="brand-monogram">LBC<span class="brand-slash">/</span>5AI</span>
+        <span class="brand-sub" id="header-school-name">I.I.S. Asproni-Fermi · Iglesias</span>
+      </a>
+
+      <div class="header-right-actions">
+        <a href="#quiz" class="header-quiz-pill">Fai il Quiz →</a>
+        <button
+          type="button"
+          class="menu-trigger"
+          id="menu-open-btn"
+          aria-label="Apri menu di navigazione"
+          aria-expanded="false"
+          aria-controls="fullscreen-menu"
+        >
+          <svg class="door-icon" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="2" width="28" height="38" stroke="currentColor" stroke-width="1.5" />
+            <path d="M11 38V10L25 6V38" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="21" cy="23" r="1.4" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Overlay Fullscreen stile THØ -->
+  <div class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true">
+    <div class="menu-topbar">
+      <span class="brand-monogram light">LBC<span class="brand-slash">/</span>5AI</span>
+      <button type="button" class="menu-close" id="menu-close-btn" aria-label="Chiudi menu">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="6" y1="6" x2="26" y2="26" stroke="currentColor" stroke-width="1.5" />
+          <line x1="26" y1="6" x2="6" y2="26" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="menu-nav" aria-label="Menu principale">
+      <ul>
+        <li><a href="#luce" class="menu-link">Cos'è la Luce</a></li>
+        <li><a href="#evento" class="menu-link">Andare a Cagliari</a></li>
+        <li><a href="#quiz" class="menu-link">Quiz &amp; Codice Premio</a></li>
+        <li><a href="#registro" class="menu-link">Registro 5ª A Informatici</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-footer">
+      <span id="header-initiative-tag">I.I.S. "Asproni - Fermi" (Iglesias) · 5ª A Informatici</span>
+      <span>Premi disponibili: <strong id="menu-stock-count">-- / --</strong></span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero minimale full-viewport su #fafbf6 -->
+    <section class="hero">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div class="hero-center">
+        <!-- Illustrazione lineare animata (Lanterna + Fiammella viva + Scintille) -->
+        <svg class="hero-line-art hero-anim-1" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle class="spark spark-1" cx="46" cy="56" r="1.8" fill="#fbbf24" />
+          <circle class="spark spark-2" cx="74" cy="58" r="1.5" fill="#e0f230" />
+          <circle class="spark spark-3" cx="60" cy="48" r="2.2" fill="#fbbf24" />
+          <circle cx="60" cy="18" r="7" stroke="#f5f5ef" stroke-width="1.35" />
+          <path d="M36 40L60 25L84 40H36Z" stroke="#f5f5ef" stroke-width="1.35" stroke-linejoin="miter" />
+          <rect x="32" y="40" width="56" height="7" stroke="#f5f5ef" stroke-width="1.35" />
+          <rect x="38" y="47" width="44" height="66" stroke="#f5f5ef" stroke-width="1.35" />
+          <rect x="53" y="90" width="14" height="23" stroke="#f5f5ef" stroke-width="1.2" />
+          <path
+            class="line-flame-halo"
+            d="M60 54C60 54 73 68 73 78C73 85.5 67.2 91 60 91C52.8 91 47 85.5 47 78C47 68 60 54 60 54Z"
+            fill="#fbbf24"
+            fill-opacity="0.55"
+          />
+          <path
+            class="line-flame"
+            d="M60 60C60 60 69 71 69 78C69 83.2 65 87 60 87C55 87 51 83.2 51 78C51 71 60 60 60 60Z"
+            stroke="#fbbf24"
+            stroke-width="1.5"
+            fill="#e0f230"
+            fill-opacity="0.9"
+          />
+          <rect x="30" y="113" width="60" height="8" stroke="#f5f5ef" stroke-width="1.35" />
+          <line x1="24" y1="121" x2="96" y2="121" stroke="#f5f5ef" stroke-width="1.35" />
+        </svg>
+
+        <p class="hero-kicker hero-anim-2">I.I.S. ASPRONI-FERMI (IGLESIAS) · <span id="hero-organizers">5ª A INFORMATICI</span></p>
+        <h1 class="hero-wordmark hero-anim-3">LA LUCE DI BETLEMME</h1>
+        <p class="hero-subtitle hero-anim-4">
+          Una fiammella che viaggia dalla Grotta della Natività fino a Cagliari.
+          Ti invitiamo ad andare a prenderla e a rispondere al quiz per ottenere il tuo codice univoco.
+        </p>
+
+        <div class="hero-actions hero-anim-5">
+          <a href="#quiz" class="btn btn-dark btn-animated">Fai il Quiz &amp; Ottieni il Codice →</a>
+          <a href="#luce" class="link-editorial">Scopri la storia</a>
+        </div>
+
+        <div class="hero-stock-strip hero-anim-6" aria-live="polite">
+          <span>PREMI DISPONIBILI (DATABASE LIVE):</span>
+          <strong id="hero-stock-count">-- / --</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione scura con arco convesso superiore (#282828) + Marquee #e0f230 -->
+    <section class="dark-statement" id="statement">
+      <div class="statement-inner" data-reveal>
+        <p class="eyebrow-light">UNA CASA PER LA PACE</p>
+        <h2 class="statement-heading">
+          ACCESA A BETLEMME,<br />
+          PORTATA DI MANO IN MANO<br />
+          FINO A CAGLIARI.
+        </h2>
+        <p class="statement-sub" id="hero-stock-caption">
+          Rispondi al quiz, genera il tuo codice personale e mostralo alla 5ª A Informatici.
+        </p>
+      </div>
+
+      <!-- Marquee gigante in corsivo serif (#e0f230) -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Betlemme · Vienna · Roma · Cagliari · Asproni-Fermi · 5ª A Informatici ·&nbsp;</span>
+          <span>Betlemme · Vienna · Roma · Cagliari · Asproni-Fermi · 5ª A Informatici ·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Griglia Editoriale 2 + 4 su #f0f0ec (Storia + Invito a Cagliari) -->
+    <section id="luce" class="work-showcase">
+      <div class="editorial-container">
+        <div class="showcase-header" data-reveal>
+          <h2 class="showcase-title">Luce &amp; Invito a Cagliari</h2>
+          <span class="accent-dash" aria-hidden="true"></span>
+        </div>
+
+        <!-- Riga Top a 2 colonne + Timeline Storica -->
+        <div class="grid-top-2">
+          <article class="editorial-card" data-reveal>
+            <div class="card-meta">01 · LE ORIGINI · LA GROTTA DELLA NATIVITÀ</div>
+            <h3>La lampada a olio che arde da secoli a Betlemme</h3>
+            <p>
+              Nella Basilica della Natività a Betlemme arde una lampada a olio che non si spegne mai da moltissimi
+              secoli, alimentata dall'olio donato a turno da tutte le comunità del mondo. Proprio da quella fiamma
+              perenne, ogni anno poco prima di Natale, viene accesa la Luce della Pace.
+            </p>
+            <div class="card-dark-strip">
+              <span>Un simbolo vivo di fratellanza universale</span>
+            </div>
+          </article>
+
+          <article class="editorial-card" data-reveal>
+            <div class="card-meta">02 · 1986 · L'IDEA IN AUSTRIA</div>
+            <h3>“Licht ins Dunkel”: Luce nel Buio</h3>
+            <p>
+              La tradizione moderna nasce nel 1986 a Linz, in Austria, dentro l'iniziativa benefica
+              <em>“Luce nel Buio”</em> della radiotelevisione ORF: per ringraziare chi aiutava le persone in
+              difficoltà, un bambino austriaco andò a Betlemme a raccogliere la fiammella portandola a Vienna.
+            </p>
+            <div class="card-dark-strip">
+              <span>Dal 1986 un ponte di pace in tutta Europa</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Approfondimento Storico: 3 Tappe del Viaggio fino a Cagliari -->
+        <div class="story-timeline" data-reveal>
+          <article class="timeline-step">
+            <span class="timeline-year">TAPPA 01 · BETLEMME → VIENNA</span>
+            <h4>Il volo verso l'Europa</h4>
+            <p>
+              Ogni anno un giovane “Bambino della Pace” accende la lanterna nella Grotta della Natività e la
+              trasporta in aereo dentro speciali contenitori di sicurezza fino a Vienna, dove migliaia di
+              delegazioni provenienti da oltre 30 Paesi accolgono la fiamma.
+            </p>
+          </article>
+
+          <article class="timeline-step">
+            <span class="timeline-year">TAPPA 02 · DAL 1996 IN ITALIA</span>
+            <h4>La staffetta sui treni</h4>
+            <p>
+              Dal 1996 la Luce arriva regolarmente in Italia grazie a scout e volontari. Viaggia lungo tutta
+              la penisola con una staffetta ferroviaria di stazione in stazione: centinaia di gruppi la raccolgono
+              lungo i binari per portarla nelle proprie città.
+            </p>
+          </article>
+
+          <article class="timeline-step">
+            <span class="timeline-year">TAPPA 03 · ARRIVO A CAGLIARI</span>
+            <h4>L'invito per gli studenti di Iglesias</h4>
+            <p>
+              La fiammella raggiunge anche la Sardegna e arriva a Cagliari (Stazione FS / Piazza Matteotti).
+              Ti invitiamo ad andare a prenderla con la tua lanterna e a condividere questo segno di pace a casa
+              e a scuola!
+            </p>
+          </article>
+        </div>
+
+        <!-- Riga 4 colonne a spigoli vivi -->
+        <div id="evento" class="grid-bottom-4">
+          <article class="mini-card" data-reveal>
+            <span class="card-meta">DOVE ARRIVA A CAGLIARI</span>
+            <h4 id="event-location">[Luogo a Cagliari]</h4>
+            <p id="event-address">[Indirizzo]</p>
+            <a id="event-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="link-editorial">
+              Apri Mappa ↗
+            </a>
+          </article>
+
+          <article class="mini-card" data-reveal>
+            <span class="card-meta">QUANDO ANDARE</span>
+            <h4 id="event-date">Periodo natalizio</h4>
+            <p id="event-time">Orari della staffetta cittadina</p>
+            <span class="mini-tag" id="event-school-badge">[Scuola]</span>
+          </article>
+
+          <article class="mini-card" data-reveal>
+            <span class="card-meta">COSA PORTARE</span>
+            <h4>Lanterna o Lumino</h4>
+            <p id="event-note">
+              Porta una lanterna, un barattolo di vetro o un lumino antivento per custodire la fiamma!
+            </p>
+          </article>
+
+          <article class="mini-card mini-card-dark" data-reveal>
+            <span class="card-meta light">RITIRO PREMIO</span>
+            <h4 id="reward-title">[Nome Premio]</h4>
+            <p id="reward-description">
+              Mostra il tuo codice univoco alla 5ª A Informatici per ritirare il premio!
+            </p>
+            <span class="mini-tag-lime" id="event-organizers-inline">5ª A Informatici</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione Quiz & Codice Univoco su #f9faf4 -->
+    <section id="quiz" class="quiz-section">
+      <div class="editorial-container">
+        <div class="quiz-header" data-reveal>
+          <p class="eyebrow-dark">SFIDA PER GLI STUDENTI</p>
+          <h2>Quiz della Luce &amp; Codice Univoco</h2>
+          <p id="quiz-intro-subtitle">
+            Rispondi correttamente ad almeno <strong id="passing-score-label">3</strong> domande su 5 per
+            salvare nel database il tuo codice univoco personale da mostrare alla <strong>5ª A Informatici</strong>.
+          </p>
+        </div>
+
+        <div class="quiz-shell" id="quiz-shell" data-reveal>
+          <!-- Banner riepilogo rapido sopra il quiz -->
+          <div class="quiz-start-meta">
+            <span>5 DOMANDE SULLA LUCE DI BETLEMME</span>
+            <span>PREMI RIMASTI: <strong id="quiz-start-stock">--</strong></span>
+            <span>SOGLIA: <strong id="quiz-start-threshold">3/5</strong></span>
+          </div>
+
+          <!-- Schermata domande (subito visibile!) -->
+          <div id="quiz-question-view" class="quiz-panel" aria-live="polite">
+            <div class="quiz-topbar">
+              <span class="question-counter" id="question-counter">DOMANDA 1 DI 5</span>
+              <span class="score-pill" id="live-score-pill">PUNTEGGIO: 0</span>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+
+            <h3 class="question-text" id="question-text">Testo della domanda</h3>
+
+            <div class="options-list" id="options-list" role="radiogroup" aria-labelledby="question-text"></div>
+
+            <div id="answer-feedback" class="answer-feedback hidden">
+              <p id="feedback-message"></p>
+            </div>
+
+            <div class="quiz-footer-actions">
+              <button type="button" id="next-question-btn" class="btn btn-dark hidden">
+                Prossima Domanda →
+              </button>
+            </div>
+          </div>
+
+          <!-- Schermata risultato + Codice Univoco -->
+          <div id="quiz-result-view" class="quiz-panel hidden" aria-live="polite">
+            <div id="result-icon" class="result-icon" aria-hidden="true">✦</div>
+            <h3 id="result-title">Risultato</h3>
+            <p id="result-summary" class="result-summary"></p>
+
+            <form id="claim-form" class="claim-form hidden">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="student-name">Nome e Cognome</label>
+                  <input
+                    type="text"
+                    id="student-name"
+                    name="studentName"
+                    placeholder="Es. Marco Serra"
+                    required
+                    maxlength="60"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="student-class">Classe / Sezione</label>
+                  <input
+                    type="text"
+                    id="student-class"
+                    name="studentClass"
+                    placeholder="Es. 2ª B"
+                    required
+                    maxlength="20"
+                  />
+                </div>
+              </div>
+              <button type="submit" id="claim-submit-btn" class="btn btn-dark btn-lg btn-animated">
+                Genera &amp; Salva Codice Univoco →
+              </button>
+            </form>
+
+            <!-- Voucher Editoriale a spigoli vivi -->
+            <div id="voucher-card" class="voucher-card hidden">
+              <div class="voucher-header">
+                <span class="voucher-badge">CODICE UNIVOCO REGISTRATO</span>
+                <span id="voucher-school-label">Scuola</span>
+              </div>
+              <div class="voucher-body">
+                <p class="voucher-student">
+                  Partecipante: <strong id="voucher-student-name">-</strong> (<span id="voucher-student-class">-</span>)
+                </p>
+
+                <div class="voucher-code-box">
+                  <span class="voucher-code-label">Codice personale irripetibile</span>
+                  <strong class="voucher-code" id="voucher-code">LBC-5AI-0000-0000</strong>
+                </div>
+
+                <div class="voucher-show-box">
+                  <strong>MOSTRA QUESTO CODICE ALLA 5ª A INFORMATICI</strong>
+                  <span>per confermare la vincita e ritirare il premio fino a esaurimento scorte.</span>
+                </div>
+
+                <p class="voucher-reward-line">
+                  Premio: <strong id="voucher-reward-title">-</strong>
+                </p>
+                <p class="voucher-event-line" id="voucher-event-details">
+                  Invito a Cagliari
+                </p>
+                <p class="voucher-timestamp" id="voucher-timestamp"></p>
+              </div>
+              <div class="voucher-actions no-print">
+                <button type="button" id="copy-code-btn" class="btn btn-outline">
+                  Copia Codice
+                </button>
+                <button type="button" id="print-voucher-btn" class="btn btn-dark">
+                  Stampa / Salva PDF
+                </button>
+                <button type="button" id="new-quiz-btn" class="btn btn-outline">
+                  Nuova Partecipazione
+                </button>
+              </div>
+              <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+            </div>
+
+            <div id="retry-box" class="retry-box hidden">
+              <button type="button" id="retry-quiz-btn" class="btn btn-dark">
+                Riprova il Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione Gestionale Database per la 5ª A Informatici -->
+    <section id="registro" class="admin-section no-print">
+      <div class="editorial-container">
+        <div class="admin-header" data-reveal>
+          <p class="eyebrow-dark">AREA RISERVATA · 5ª A INFORMATICI</p>
+          <h2>Database Codici &amp; Premi Consegnati</h2>
+          <p class="admin-subtitle">
+            Accedi con il PIN di classe per verificare i codici mostrati dagli studenti, segnare i premi
+            consegnati ed esportare il registro in CSV.
+          </p>
+        </div>
+
+        <div class="admin-shell" data-reveal>
+          <!-- Login PIN -->
+          <form id="admin-login-form" class="admin-login-box">
+            <label for="admin-pin-input">PIN 5ª A Informatici</label>
+            <div class="admin-login-row">
+              <input
+                type="password"
+                id="admin-pin-input"
+                placeholder="Inserisci PIN (predefinito: 5AI2026)"
+                required
+              />
+              <button type="submit" class="btn btn-dark">Accedi al Database →</button>
+            </div>
+            <p id="admin-login-error" class="admin-error hidden"></p>
+          </form>
+
+          <!-- Pannello Database sbloccato -->
+          <div id="admin-dashboard" class="admin-dashboard hidden">
+            <div class="admin-stats-grid">
+              <div class="stat-box">
+                <span>SCORTE TOTALI</span>
+                <strong id="stat-total">--</strong>
+              </div>
+              <div class="stat-box">
+                <span>CODICI GENERATI</span>
+                <strong id="stat-claimed">--</strong>
+              </div>
+              <div class="stat-box stat-box-dark">
+                <span>PREMI CONSEGNATI</span>
+                <strong id="stat-delivered">--</strong>
+              </div>
+              <div class="stat-box">
+                <span>PREMI RIMASTI</span>
+                <strong id="stat-remaining">--</strong>
+              </div>
+            </div>
+
+            <div class="admin-toolbar">
+              <input
+                type="search"
+                id="admin-search"
+                class="admin-search"
+                placeholder="Cerca per codice, nome o classe..."
+              />
+              <select id="admin-filter" class="admin-select" aria-label="Filtra per stato consegna">
+                <option value="all">Tutti i codici</option>
+                <option value="pending">Solo da consegnare</option>
+                <option value="delivered">Solo consegnati</option>
+              </select>
+              <button type="button" id="admin-refresh-btn" class="btn btn-outline">Aggiorna</button>
+              <button type="button" id="admin-export-btn" class="btn btn-dark">Esporta CSV</button>
+            </div>
+
+            <div class="admin-stock-editor">
+              <label for="admin-stock-input">Aggiorna scorte totali:</label>
+              <input type="number" id="admin-stock-input" min="0" max="5000" />
+              <button type="button" id="admin-stock-save" class="btn btn-outline">Salva Scorte</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Codice Univoco</th>
+                    <th>Studente</th>
+                    <th>Classe</th>
+                    <th>Quiz</th>
+                    <th>Stato Premio</th>
+                    <th>Azione</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                  <tr>
+                    <td colspan="6" class="empty-cell">Nessun codice registrato al momento.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer stile THØ su #333 + striscia bianca finale -->
+  <footer class="site-footer no-print">
+    <div class="footer-main">
+      <div class="footer-col-logo">
+        <span class="brand-monogram light">LBC<span class="brand-slash">/</span>5AI</span>
+      </div>
+      <div class="footer-col-info">
+        <strong id="footer-school">I.I.S. "Giorgio Asproni - Enrico Fermi" · Iglesias</strong>
+        <p>
+          <span id="footer-referent">5ª A Informatici</span>
+        </p>
+        <div class="footer-badge">LUCE DI BETLEMME · CAGLIARI</div>
+      </div>
+      <div class="footer-col-actions">
+        <a href="#registro" class="reset-link">Apri Registro 5ª A Informatici</a>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <span>Iniziativa scolastica per la Pace · Database SQLite attivo</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
